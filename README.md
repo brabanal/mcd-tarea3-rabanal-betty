@@ -37,3 +37,21 @@ MCD_MUTANT=1 python -m unittest tests.test_metrics_utils
 
 Con la variable `MCD_MUTANT=1` la suite corre contra la versión con bug.
 Una suite correcta hace que **al menos un test falle** en este modo.
+
+### Resultado de la prueba de mutación
+
+En modo normal, la suite completa ejecuta 18 tests correctamente:
+
+- `Ran 18 tests`
+- `OK`
+
+Al ejecutar `tests.test_metrics_utils` con `MCD_MUTANT=1`, el test `test_mae_basic_case` detecta el bug plantado y falla.
+
+Para el caso `y_true=[1, 2, 3]` y `y_pred=[2, 2, 1]`, el MAE esperado es `1.0`, mientras que la versión mutante devuelve aproximadamente `0.333333`.
+
+Resultado de la ejecución contra el mutante:
+
+- `Ran 9 tests`
+- `FAILED (failures=1)`
+
+Después de desactivar `MCD_MUTANT`, la suite completa vuelve a ejecutar los 18 tests correctamente (`OK`).
