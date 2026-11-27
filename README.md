@@ -1,5 +1,7 @@
 # Unit Testing para Ciencia de Datos — Tarea 3
 
+**Estudiante:** Betty Rabanal Toro
+
 Proyecto mínimo con dos clases de utilidades y sus esqueletos de pruebas.
 
 ## Estructura
@@ -48,6 +50,8 @@ En modo normal, la suite completa ejecuta 18 tests correctamente:
 Al ejecutar `tests.test_metrics_utils` con `MCD_MUTANT=1`, el test `test_mae_basic_case` detecta el bug plantado y falla.
 
 Para el caso `y_true=[1, 2, 3]` y `y_pred=[2, 2, 1]`, el MAE esperado es `1.0`, mientras que la versión mutante devuelve aproximadamente `0.333333`.
+
+El bug de la versión mutante está en el cálculo de `mae`: utiliza `np.mean(a - b)` en lugar de calcular el promedio de los errores absolutos, `np.mean(np.abs(a - b))`. Como consecuencia, los errores positivos y negativos pueden cancelarse y producir un MAE incorrecto.
 
 Resultado de la ejecución contra el mutante:
 
